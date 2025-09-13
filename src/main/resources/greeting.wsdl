@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/"
+                  xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/"
+                  xmlns:tns="http://example.com/soap/greeting"
+                  xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+                  targetNamespace="http://example.com/soap/greeting">
+
+    <!-- Import the XSD schema -->
+    <wsdl:types>
+        <xsd:schema targetNamespace="http://example.com/soap/greeting">
+            <xsd:import namespace="http://example.com/soap/greeting" 
+                        schemaLocation="greeting.xsd"/>
+        </xsd:schema>
+    </wsdl:types>
+
+    <!-- Message definitions -->
+    <wsdl:message name="SayHelloRequest">
+        <wsdl:part name="parameters" element="tns:SayHelloRequest"/>
+    </wsdl:message>
+
+    <wsdl:message name="SayHelloResponse">
+        <wsdl:part name="parameters" element="tns:SayHelloResponse"/>
+    </wsdl:message>
+
+    <wsdl:message name="GreetingFault">
+        <wsdl:part name="fault" element="tns:GreetingFault"/>
+    </wsdl:message>
+
+    <!-- Port type definition -->
+    <wsdl:portType name="GreetingPortType">
+        <wsdl:operation name="sayHello">
+            <wsdl:input message="tns:SayHelloRequest"/>
+            <wsdl:output message="tns:SayHelloResponse"/>
+            <wsdl:fault name="GreetingFault" message="tns:GreetingFault"/>
+        </wsdl:operation>
+    </wsdl:portType>
+
+    <!-- Binding definition -->
+    <wsdl:binding name="GreetingBinding" type="tns:GreetingPortType">
+        <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+        <wsdl:operation name="sayHello">
+            <soap:operation soapAction="http://example.com/soap/greeting/sayHello"/>
+            <wsdl:input>
+                <soap:body use="literal"/>
+            </wsdl:input>
+            <wsdl:output>
+                <soap:body use="literal"/>
+            </wsdl:output>
+            <wsdl:fault name="GreetingFault">
+                <soap:fault name="GreetingFault" use="literal"/>
+            </wsdl:fault>
+        </wsdl:operation>
+    </wsdl:binding>
+
+    <!-- Service definition -->
+    <wsdl:service name="GreetingService">
+        <wsdl:port name="GreetingPort" binding="tns:GreetingBinding">
+            <soap:address location="http://localhost:8080/soap-greeting-service/ws"/>
+        </wsdl:port>
+    </wsdl:service>
+
+</wsdl:definitions>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jboss-deployment-structure xmlns="urn:jboss:deployment-structure:1.2">
+    <deployment>
+        <!-- Exclude Spring Boot's embedded Tomcat and Logback -->
+        <exclusions>
+            <module name="org.springframework.boot.spring-boot-starter-tomcat"/>
+            <module name="org.springframework.boot.spring-boot-starter-logging"/>
+        </exclusions>
+        
+        <!-- Minimal dependencies - rely on bundled JARs -->
+        <dependencies>
+            <!-- Only include essential Jakarta EE APIs -->
+            <module name="jakarta.servlet.api"/>
+        </dependencies>
+    </deployment>
+</jboss-deployment-structure>

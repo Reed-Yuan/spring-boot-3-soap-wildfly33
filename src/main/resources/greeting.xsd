@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns:tns="http://example.com/soap/greeting"
+           targetNamespace="http://example.com/soap/greeting"
+           elementFormDefault="qualified">
+
+    <!-- Request element for sayHello operation -->
+    <xs:element name="SayHelloRequest">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="name" type="xs:string"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <!-- Response element for sayHello operation -->
+    <xs:element name="SayHelloResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="greeting" type="xs:string"/>
+                <xs:element name="timestamp" type="xs:dateTime"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <!-- Fault element for error handling -->
+    <xs:element name="GreetingFault">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="faultCode" type="xs:string"/>
+                <xs:element name="faultMessage" type="xs:string"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+</xs:schema>

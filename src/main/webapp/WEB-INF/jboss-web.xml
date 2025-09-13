@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jboss-web xmlns="http://www.jboss.com/xml/ns/javaee"
+           xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+           xsi:schemaLocation="http://www.jboss.com/xml/ns/javaee 
+           http://www.jboss.org/schema/jbossas/jboss-web_14_0.xsd"
+           version="14.0">
+
+    <context-root>/soap-greeting-service</context-root>
+    
+    <!-- Enable Jakarta EE 10 features -->
+    <enable-websockets>true</enable-websockets>
+    
+    <!-- Resource references if needed -->
+    <resource-ref>
+        <res-ref-name>jdbc/DefaultDS</res-ref-name>
+        <jndi-name>java:jboss/datasources/ExampleDS</jndi-name>
+    </resource-ref>
+
+</jboss-web>

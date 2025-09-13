@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SOAP Greeting Service</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+        }
+        .service-info {
+            background-color: #e8f4f8;
+            padding: 20px;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+        .endpoint {
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-left: 4px solid #007bff;
+            margin: 10px 0;
+        }
+        .code {
+            background-color: #f1f1f1;
+            padding: 10px;
+            border-radius: 3px;
+            font-family: monospace;
+            overflow-x: auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>SOAP Greeting Service</h1>
+        <p>Welcome to the Spring Boot 3 SOAP Web Service deployed on WildFly 33!</p>
+        
+        <div class="service-info">
+            <h2>Service Information</h2>
+            <p><strong>Service Name:</strong> GreetingService</p>
+            <p><strong>Namespace:</strong> http://example.com/soap/greeting</p>
+            <p><strong>Version:</strong> 1.0.0</p>
+        </div>
+
+        <div class="endpoint">
+            <h3>Available Endpoints</h3>
+            <p><strong>WSDL:</strong> <a href="/soap-greeting-service/ws/greeting.wsdl" target="_blank">/ws/greeting.wsdl</a></p>
+            <p><strong>SOAP Endpoint:</strong> <code>/ws</code></p>
+        </div>
+
+        <div class="endpoint">
+            <h3>Operations</h3>
+            <p><strong>sayHello</strong> - Returns a personalized greeting message</p>
+            <p><strong>Input:</strong> name (string)</p>
+            <p><strong>Output:</strong> greeting (string), timestamp (dateTime)</p>
+        </div>
+
+        <div class="endpoint">
+            <h3>Example SOAP Request</h3>
+            <div class="code">
+&lt;soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"&gt;
+    &lt;soap:Body&gt;
+        &lt;SayHelloRequest xmlns="http://example.com/soap/greeting"&gt;
+            &lt;name&gt;John Doe&lt;/name&gt;
+        &lt;/SayHelloRequest&gt;
+    &lt;/soap:Body&gt;
+&lt;/soap:Envelope&gt;
+            </div>
+        </div>
+
+        <div class="endpoint">
+            <h3>Example SOAP Response</h3>
+            <div class="code">
+&lt;soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"&gt;
+    &lt;soap:Body&gt;
+        &lt;SayHelloResponse xmlns="http://example.com/soap/greeting"&gt;
+            &lt;greeting&gt;Hello, John Doe! Welcome to our SOAP service.&lt;/greeting&gt;
+            &lt;timestamp&gt;2024-01-15T10:30:00&lt;/timestamp&gt;
+        &lt;/SayHelloResponse&gt;
+    &lt;/soap:Body&gt;
+&lt;/soap:Envelope&gt;
+            </div>
+        </div>
+    </div>
+</body>
+</html>
